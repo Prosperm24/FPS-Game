@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using Unity.FPS.Game;
 using UnityEngine;
+using static SkillManager;
 
 namespace Unity.FPS.Gameplay
 {
@@ -63,6 +64,7 @@ namespace Unity.FPS.Gameplay
         Vector3 m_TrajectoryCorrectionVector;
         Vector3 m_ConsumedTrajectoryCorrectionVector;
         List<Collider> m_IgnoredColliders;
+        SkillManager skillManager;
 
         const QueryTriggerInteraction k_TriggerInteraction = QueryTriggerInteraction.Collide;
 
@@ -260,6 +262,15 @@ namespace Unity.FPS.Gameplay
             Destroy(this.gameObject);
         }
 
+        //**********CODE CHANGED************//
+        public void IncreaseDamage()
+        {
+            if (skillManager.IsSkillActive(SkillType.LethalForce))
+            {
+                Damage = Damage * 1.5f;
+            }
+        }
+        //**********CODE CHANGED************//
         void OnDrawGizmosSelected()
         {
             Gizmos.color = RadiusColor;

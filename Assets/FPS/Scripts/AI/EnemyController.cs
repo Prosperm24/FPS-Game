@@ -9,6 +9,7 @@ namespace Unity.FPS.AI
     [RequireComponent(typeof(Health), typeof(Actor), typeof(NavMeshAgent))]
     public class EnemyController : MonoBehaviour
     {
+
         [System.Serializable]
         public struct RendererIndexData
         {
@@ -84,6 +85,13 @@ namespace Unity.FPS.AI
         [Tooltip("Color of the sphere gizmo representing the detection range")]
         public Color DetectionRangeColor = Color.blue;
 
+        /*****************CODE CHANGED***************/
+
+        [Tooltip("The amount of XP gained when an enemy is vanquished")]
+        public int XPAmount = 400;
+        /*****************CODE CHANGED***************/
+
+
         public UnityAction onAttack;
         public UnityAction onDetectedTarget;
         public UnityAction onLostTarget;
@@ -117,6 +125,11 @@ namespace Unity.FPS.AI
         WeaponController m_CurrentWeapon;
         WeaponController[] m_Weapons;
         NavigationModule m_NavigationModule;
+        /*****************CODE CHANGED***************/
+
+        //Reference to LevelManager
+        LevelManager m_LevelManager;
+        /*****************CODE CHANGED***************/
 
         void Start()
         {
@@ -139,6 +152,11 @@ namespace Unity.FPS.AI
 
             m_GameFlowManager = FindAnyObjectByType<GameFlowManager>();
             DebugUtility.HandleErrorIfNullFindObject<GameFlowManager, EnemyController>(m_GameFlowManager, this);
+            /*****************CODE CHANGED***************/
+            //Getting the actual script
+            m_LevelManager = FindAnyObjectByType<LevelManager>();
+            DebugUtility.HandleErrorIfNullFindObject<LevelManager, EnemyController> (m_LevelManager, this);
+            /*****************CODE CHANGED***************/
 
             // Subscribe to damage & death actions
             m_Health.OnDie += OnDie;
@@ -371,6 +389,11 @@ namespace Unity.FPS.AI
             {
                 Instantiate(LootPrefab, transform.position, Quaternion.identity);
             }
+
+            /*****************CODE CHANGED***************/
+            m_LevelManager.currentXP += XPAmount;
+            /*****************CODE CHANGED***************/
+
 
             // this will call the OnDestroy function
             Destroy(gameObject, DeathDuration);
